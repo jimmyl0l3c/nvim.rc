@@ -4,7 +4,7 @@ return {
     dependencies = {
         "williamboman/mason.nvim",
         "williamboman/mason-lspconfig.nvim",
-        "artemave/workspace-diagnostics.nvim",
+        -- "artemave/workspace-diagnostics.nvim",
         "j-hui/fidget.nvim",
 
         -- additional language support

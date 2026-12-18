@@ -1,5 +1,5 @@
 -- Neovim version this config is tested on
-local expected_nvim_version = "^0.12.0"
+local expected_nvim_version = "^0.13.0"
 
 -- profile nvim startup
 if vim.env.PROF then
@@ -125,15 +125,15 @@ autocmd("LspAttach", {
     desc = "LSP: Disable hover capability from Ruff",
 })
 
-autocmd("LspAttach", {
-    group = augroup("lsp_attach_workspace_diagnostic", { clear = true }),
-    callback = function(args)
-        local client = vim.lsp.get_client_by_id(args.data.client_id)
-        if client == nil then return end
-
-        require("workspace-diagnostics").populate_workspace_diagnostics(client, args.buf)
-    end,
-    desc = "LSP: populate workspace diagnostics",
-})
+-- autocmd("LspAttach", {
+--     group = augroup("lsp_attach_workspace_diagnostic", { clear = true }),
+--     callback = function(args)
+--         local client = vim.lsp.get_client_by_id(args.data.client_id)
+--         if client == nil then return end
+--
+--         require("workspace-diagnostics").populate_workspace_diagnostics(client, args.buf)
+--     end,
+--     desc = "LSP: populate workspace diagnostics",
+-- })
 
 vim.diagnostic.config({ virtual_text = true })
