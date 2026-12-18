@@ -30,6 +30,7 @@ return {
         formatters_by_ft = {
             lua = { "stylua" },
             go = { "goimports", "gofmt", stop_after_first = true },
+            odin = { "odinfmt" },
             -- svelte = { { "prettierd", "prettier" } },
             javascript = { "prettierd" },
             typescript = { "prettierd" },
@@ -69,6 +70,11 @@ return {
                     if vim.v.shell_error ~= 0 or not mod or mod == "" then return {} end
                     return { "-local", mod }
                 end,
+            },
+            odinfmt = {
+                prepend_args = {
+                    "-config:" .. vim.fn.stdpath("config") .. "/ls_configs/odinfmt.json",
+                },
             },
             prettierd = {
                 env = {
